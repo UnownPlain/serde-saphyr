@@ -180,7 +180,7 @@ fn enum_variants_inside_flow_collections_round_trip() {
     let yaml = to_string(&seq).unwrap();
     assert_eq!(
         yaml,
-        "[Unit, {Newtype: 1.5}, {Tuple: [2, 3]}, {Struct: {x: 1, \"y\": [2, 3]}}, \
+        "[Unit, {Newtype: 1.5}, {Tuple: [2, 3]}, {Struct: {x: 1, 'y': [2, 3]}}, \
          {Nested: {Tuple: [4, 5]}}, {Empty: {}}]\n"
     );
     assert_eq!(from_str::<FlowSeq<Vec<Shape>>>(&yaml).unwrap(), seq);

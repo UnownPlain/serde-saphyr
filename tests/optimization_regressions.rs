@@ -100,16 +100,16 @@ fn comment_detection_preserves_unicode_whitespace_before_hash() {
     for whitespace in ['\u{a0}', '\u{2003}', '\u{202f}', '\u{3000}'] {
         let value = format!("é{whitespace}#終");
         let yaml = to_string(&value).unwrap();
-        assert_eq!(yaml, format!("\"{value}\"\n"));
+        assert_eq!(yaml, format!("'{value}'\n"));
 
         let map = std::collections::BTreeMap::from([(&value, &value)]);
         assert_eq!(
             to_string(&map).unwrap(),
-            format!("\"{value}\": \"{value}\"\n")
+            format!("'{value}': '{value}'\n")
         );
         assert_eq!(
             to_string(&serde_saphyr::FlowSeq([&value])).unwrap(),
-            format!("[\"{value}\"]\n")
+            format!("['{value}']\n")
         );
         #[cfg(feature = "deserialize")]
         assert_eq!(serde_saphyr::from_str::<String>(&yaml).unwrap(), value);

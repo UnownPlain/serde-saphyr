@@ -380,7 +380,7 @@ fn block_scalar_indicator_in_variant_after_dash_round_trips() {
 fn block_string_wrappers_inside_flow_collections_are_not_block_scalars() {
     let long = "word ".repeat(10) + "end";
     let yaml = to_string(&FlowSeq(vec![LitStr("a"), LitStr("b, c\nd\n"), LitStr("")])).unwrap();
-    assert_eq!(yaml, "[a, \"b, c\\nd\\n\", \"\"]\n");
+    assert_eq!(yaml, "[a, \"b, c\\nd\\n\", '']\n");
     assert_eq!(
         serde_saphyr::from_str::<Vec<String>>(&yaml).unwrap(),
         ["a", "b, c\nd\n", ""]
